@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLearn – Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>⟨/⟩ CodeLearn</h1>
+  <button id="theme-toggle" title="Toggle theme">☀️</button>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Register</a>
+</nav>
+
+<main>
+
+  <div class="form-wrapper reveal">
+    <h2 class="section-title" style="text-align:center;">Create Account</h2>
+
+    <form id="register-form" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username">
+        <span class="field-error" id="username-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+        <span class="field-error" id="email-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password">
+        <span class="field-error" id="password-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+        <span class="field-error" id="phone-error"></span>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-primary">Register</button>
+        <button type="reset" class="btn-secondary">Clear</button>
+      </div>
+    </form>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 CodeLearn — All rights reserved</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  // زرار Clear يمسح كمان رسائل الخطأ وألوان الحقول
+  document.getElementById('register-form').addEventListener('reset', (e) => {
+    e.target.querySelectorAll('input').forEach(i => i.classList.remove('input-error', 'input-valid'));
+    e.target.querySelectorAll('.field-error').forEach(s => s.textContent = '');
+  });
+</script>
+</body>
+</html>
